@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AA Computer College - Faisalabad</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, #363635 0%, #999791 100%);
+      padding: 6px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      animation: slideDown 0.5s ease-out;
+    }
+    .logo {
+      transition: transform 0.2s;
+    }
+    .logo:hover {
+      transform: scale(1.05);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: all 0.3s;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #002147;
+      bottom: 0;
+      left: 0;
+      transition: width 0.3s;
+    }
+    nav a:hover {
+      color: #002147;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-slideshow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    .hero-slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+    .hero-slide.active {
+      opacity: 1;
+    }
+    .hero-slide::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .hero-content {
+      max-width: 800px;
+      padding: 0 20px;
+      animation: fadeInUp 1s ease-in-out 0.5s both;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: #f3c229;
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s;
+      font-size: 1rem;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .hero-btn:hover {
+      background: #002147;
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+    .hero-btn.secondary {
+      background: transparent;
+      color: #fff;
+      border-color: #fff;
+    }
+    .hero-btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Main Sections */
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    .section-title h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: #002147;
+      display: inline-block;
+      position: relative;
+    }
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 3px;
+      background: #f3c229;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .section-title p {
+      color: #666;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    /* Courses Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s;
+      animation: fadeIn 0.8s ease-in;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    .card-img-container {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s;
+    }
+    .card:hover img {
+      transform: scale(1.1);
+    }
+    .card h3 {
+      padding: 20px;
+      background: #002147;
+      color: white;
+      font-size: 1.2rem;
+    }
+    .card p {
+      padding: 20px;
+      color: #555;
+    }
+    .card-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #f3c229;
+      color: #002147;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Team Section */
+    .team-card {
+      text-align: center;
+    }
+    .team-img-container {
+      width: 220px;
+      height: 220px;
+      border-radius: 120%;
+      overflow: hidden;
+      margin: 0 auto 40px;
+      border: 10px solid #00ff37;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+    }
+    .team-card:hover .team-img-container {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    .team-img-container img {
+      width: 150%;
+      height: 150%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .team-card:hover .team-img-container img {
+      transform: scale(1.1);
+    }
+    .team-social {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .team-social a {
+      color: #002147;
+      background: #f3c229;
+      width: 50px;
+      height: 50px;
+      border-radius: 70%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .team-social a:hover {
+      background: #3d3c3b;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+    
+    /* Contact Section */
+    .contact {
+      background: linear-gradient(135deg, #5c5b5b 0%, #3a3b3b 100%);
+      color: white;
+      padding: 80px 20px;
+    }
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    .contact-icon {
+      font-size: 24px;
+      color: #f3c229;
+      margin-top: 3px;
+    }
+    .contact-text h3 {
+      margin-bottom: 5px;
+      font-size: 1.2rem;
+    }
+    .contact-text p, .contact-text a {
+      color: #ddd;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-text a:hover {
+      color: #f3c229;
+    }
+    .contact-map {
+      height: 100%;
+      min-height: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    .contact-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    /* Registration Form */
+    .form-container {
+      background: white;
+      max-width: 600px;
+      margin: 40px auto 0;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 0.8s ease-out;
+    }
+    .form-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .form-header h3 {
+      color: #002147;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .form-header p {
+      color: #666;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #002147;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    .form-control:focus {
+      border-color: #f3c229;
+      box-shadow: 0 0 0 3px rgba(243, 194, 41, 0.2);
+      outline: none;
+    }
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-submit {
+      background: linear-gradient(135deg, #f3c229 0%, #e8b20d 100%);
+      color: #002147;
+      font-weight: bold;
+      padding: 14px 0;
+      border: none;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* FAQ Section */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .faq-item:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    .faq-question {
+      padding: 20px 25px;
+      background: #f3c229;
+      color: #002147;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.1rem;
+      user-select: none;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+    }
+    .faq-question:hover {
+      background: #e8b20d;
+    }
+    .faq-question i {
+      transition: transform 0.3s;
+    }
+    .faq-question.active i {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      background: #fff;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .faq-answer-content {
+      padding: 0 25px;
+    }
+    .faq-answer.open {
+      max-height: 500px;
+    }
+    .faq-answer.open .faq-answer-content {
+      padding: 20px 25px;
+    }
+    
+    /* Testimonials */
+    .testimonials {
+      background: #f5f5f5;
+    }
+    .testimonial-slider {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .testimonial {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin: 20px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      position: absolute;
+      width: calc(100% - 40px);
+    }
+    .testimonial.active {
+      opacity: 1;
+      position: relative;
+    }
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      color: #555;
+      position: relative;
+    }
+    .testimonial-text::before,
+    .testimonial-text::after {
+      content: '"';
+      font-size: 24px;
+      color: #f3c229;
+      opacity: 0.5;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+    .author-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    .author-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .author-info h4 {
+      color: #002147;
+      margin-bottom: 5px;
+    }
+    .author-info p {
+      color: #777;
+      font-size: 0.9rem;
+    }
+    .testimonial-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+    }
+    .testimonial-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ddd;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .testimonial-dot.active {
+      background: #f3c229;
+      transform: scale(1.2);
+    }
+    
+    /* Footer */
+    footer {
+      background: #002147;
+      color: white;
+      padding: 50px 20px 20px;
+      text-align: center;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      text-align: left;
+    }
+    .footer-column h3 {
+      color: #f3c229;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    .footer-column p {
+      color: #ddd;
+      margin-bottom: 15px;
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: #ddd;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: block;
+    }
+    .footer-links a:hover {
+      color: #f3c229;
+      transform: translateX(5px);
+    }
+    .footer-social {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .footer-social a {
+      color: #002147;
+      background: #f3c229;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .footer-social a:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+    .copyright {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    
+    /* Floating Animation for Call to Action */
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    @keyframes floating {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .section-title h2 {
+        font-size: 2.2rem;
+      }
+    }
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 15px 20px;
+      }
+      nav ul {
+        margin-top: 15px;
+        gap: 15px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .hero-btn {
+        width: 100%;
+      }
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .form-container {
+        padding: 30px 20px;
+      }
+    }
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .section-title h2 {
+        font-size: 1.6rem;
+      }
+      .card h3, .faq-question {
+        padding: 15px;
+      }
+      .card p, .faq-answer-content {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">
+      <img
+        <img src="https://i.imgur.com/XYZ5678.png"
+     alt="AA Computer College Faisalabad" 
+     style="height: 80px">
+        alt="AA Computer College Logo"
+        height="50"
+      />
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#hero">Hmme</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#testimonials">website</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#faq"></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="hero-slideshow">
+     <div class="hero-slide active" 
+     <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1581092160560-34cd38f6f8d9')"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1581092160565-8d8c2a2a9f3a')"></div>
+      <div class="hero-slide" 
+     style="background-image: url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+</div>
+    <div class="hero-content">
+      <h1>We Fulfill Your Dream of Computing</h1>
+      <p>Join Pakistan's premier computer education institute with 15+ years of excellence in IT training and education</p>
+      <div class="hero-buttons">
+        <a href="#register" class="hero-btn floating">Get Registered</a>
+        <a href="#courses" class="hero-btn secondary">Explore Courses</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="section-title">
+      <h2>Our Courses</h2>
+      <p>Comprehensive IT programs designed to make you industry-ready</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-img-container">
+          <img
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80" 
+            alt="Software Engineering"
+          />
+          <div class="card-badge">Popular</div>
+        </div>
+        <h3>Software Engineering</h3>
+</p>
+      </div>
+      <div class="card">
+        <div class="card-img-container">
+          <img
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80" 
+     alt="AA Computer College students in Faisalabad lab"
+     class="tech-image">
+            alt="Information Technology"
+          />
+          <div class="card-badge">New</div>
+        </div>
+        <h3>Information Technology</h3>
+        <p></p>
+      </div>
+      <div class="card">
+        <div class="card-img-container">
+          <img
+            src="https://cdn.pixabay.com/photo/2015/01/08/18/27/startup-593341_960_720.jpg"
+            alt="Graphic Design"
+          />
+        </div>
+        <h3>Graphic Design</h3>
+        <p></p>
+      </div>
+      <div class="card">
+  <div class="card-img-container">
+    <img src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+         alt="Students learning mobile app development at AA Computer College"
+         class="course-image">
+    <div class="card-badge">HOT COURSE</div>
+  </div>
+  <div class="card-content">
+    <h3>Mobile App Development</h3>
+    <div class="course-meta">
+      <span><i class="fas fa-mobile-alt"></i> iOS & Android</span>
+      <span><i class="fas fa-clock"></i> 6 Months</span>
+    </div>
+    <p></p>
+    <a href="#" class="course-btn">Enroll Now</a>
+  </div>
+</div>
+
+        <h3>Mobile App Development</h3>
+        <p></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="section-title">
+      <h2>Our Team</h2>
+      <p></p>
+    </div>
+    <div class="grid">
+      <div class="card team-card">
+        <div class="team-img-container">
+          <img
+    
+            alt="Shah G"
+          />
+        </div>
+        <h3>FAKHAR</h3>
+        <
+        <div class="team-social">
+
+        </div>
+      </div>
+      <div class="card team-card">
+        <div class="team-img-container">
+          <img
+            src="https://www.aacomputercollege.com/wp-content/uploads/2023/08/mubashar.jpg"
+            alt="UMWRR"
+          />
+        </div>
+        <h3>UMMWER</h3>
+        <p>COO & Senior Instructor</p>
+        <p>Full-stack developer</p>
+        <div class="team-social">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="card team-card">
+        <div class="team-img-container">
+          <img
+            src="https://www.aacomputercollege.com/wp-content/uploads/2023/08/khurram.jpg"
+            alt="Khurram Younas"
+          />
+        </div>
+        <h3>usmani</h3>
+        <p></p>
+        <p></p>
+        <div class="team-social">
+        
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials">
+    <div class="section-title">
+      <h2>websiter</h2>
+      <p></p>
+    </div>
+    <div class="testimonial-slider">
+      <div class="testimonial active">
+        <div class="testimonial-text">
+          AA Computer ia website and i make it.
+        </div>
+        <div class="testimonial-author">
+          <div class="author-img">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ahmed Raza">
+          </div>
+          <div class="author-info">
+            <h4>FAKHAR</h4>
+            <p>WEBDEVELOPERR</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-text">
+          
+        </div>
+        <div class="testimonial-author">
+          <div class="author-img">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Fatima Khan">
+          </div>
+          <div class="author-info">
+            <h4>N INFO</h4>
+            <p>UI/UX Designer at CreativeMinds</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-text">
+          
+        </div>
+        <div class="testimonial-author">
+          <div class="author-img">
+            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Bilal Ahmed">
+          </div>
+          <div class="author-info">
+            <h4>NOT FOR GIVEN</h4>
+            <p></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-nav">
+      <div class="testimonial-dot active" data-slide="0"></div>
+      <div class="testimonial-dot" data-slide="1"></div>
+      <div class="testimonial-dot" data-slide="2"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="section-title">
+      <h2>ContACTE</h2>
+      <p>Get in touch with our admissions team</p>
+    </div>
+    <div class="contact-container">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="contact-text">
+            <h3>Our Location</h3>
+            <p>Pakistan</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <div class="contact-text">
+            <h3>Call uss</h3>
+            <p><a href="tel:+92.......</a></p>
+            <p><a href="tel:13...</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="contact-text">
+            <h3>Email Us</h3>
+            <p><...................</a></p>
+            <p><a .........................">admissions@aacomputercollege.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="clock"></i>
+          </div>
+          <div class="contact-text">
+            <h3>Working Hours</h3>
+            <p></p>
+            <p>S9:00 AM - 2:00 PM</p>
+          </div>
+        </div>
+      </div>
+    
+  </section>
+
+  <section id="register">
+    <div class="section-title">
+      <h2>Ready to Start Your Journey?</h2>
+      <p>Fill out the form below and our team will contact you shortly</p>
+    </div>
+    <div class="form-container">
+      <div class="form-header">
+        <h3>Registration Form</h3>
+        <p>Begin your application process today</p>
+      </div>
+      <form id="registrationForm" novalidate>
+        <div class="form-group">
+          <label for="name" class="form-label">Full Name *</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            class="form-control"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="phone" class="form-label">Phone Number *</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            class="form-control"
+            placeholder="Enter your phone number"
+            pattern="^\d{10,15}$"
+            required
+          />
+        </div>
+        <div class="form-group"> 

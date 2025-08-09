@@ -1,0 +1,23 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-animated-img {
+  position: absolute;
+  right: 30px;
+  bottom: 10%;
+  width: 150px;
+  animation: floatUpDown 4s ease-in-out infinite;
+  opacity: 0.85;
+  pointer-events: none; /* So it doesn't interfere with clicks */
+}
+
+@keyframes floatUpDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
