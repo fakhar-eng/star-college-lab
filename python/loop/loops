@@ -1,0 +1,13 @@
+fruits = ["apple", "banana", "cherry"]
+
+for abv in fruits:
+    print(abv)
+
+   
+for ali in range(10):
+    print("  ", ali)
+    if ali == 5:
+        print("print number is 5")
+    else:
+        print("ali is here")
+

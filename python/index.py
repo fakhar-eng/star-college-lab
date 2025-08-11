@@ -1,48 +1,22 @@
-a = "Hello, World!"
-print(a.split(","))
 
-a = "fakhar"
-b = "aman"
-c = a + "           "+ b
-# print(c)
-name = "asadddddddddddddd"
-name22 = "waqadsh"
-greeting = f"hey {name}, hello how are you  where are"
 
-print(greeting)
+dict1 = {'name': 'ali', 'age': 21, 'email': 'fakhar12@gmail.com'}
+print(dict1['name'])  
 
 
 
-#  operator
-#  equal to operator
 
-a = 5
-
-b = a
+current_grade = {2022: '80%', 2023: '90%', 2024: '110'}
 
 
-c = type(a)
-d = type(b)
-r = type(d)
+values = []
+for val in current_grade.values():
+    if value.endswith('%'):
+        value = val[:-1] 
+    values.append(int(val))
 
 
-print(c)
-print(r)
-
-# we will learn about lists and tuples
 
 
-my_list = ["i am the best"]
 
-
-my_list = ["sarfaraz", "usman", 5]
-my_tuple = ("umer", "champu", "sarfaraz")
-
-print(my_list[:2])      # Output: ['sarfaraz', 'usman']
-print(my_list[0:2])     # Output: ['sarfaraz', 'usman']
-print(my_tuple)         # Output: ('umer', 'champu', 'sarfaraz')
-
-
-second_list = [20, 30, 40, 500, 600]
-second_list.sort() 
-print("Highest value is:", second_list[-2])
+print("Second highest value is:", values[1])
